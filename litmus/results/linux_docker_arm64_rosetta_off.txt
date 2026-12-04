@@ -1,0 +1,19 @@
+mp_relaxed: dmb in windows = 0
+mp_acqrel: dmb in windows = 0
+MP  arch=arm64 order=relaxed memmodel=default rounds=20000 slots=1024 total=20480000 skew<=2000 pin=0,1
+  cpu0 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  cpu1 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  r0=0 r1=0 : 20187626
+  r0=0 r1=1 : 5287
+  r0=1 r1=1 : 286902
+  r0=1 r1=0 : 185   <-- FORBIDDEN under TSO  ** OBSERVED **
+  cpu placement per round: diff=20000 same=0 unknown=0
+
+MP  arch=arm64 order=acq_rel memmodel=default rounds=20000 slots=1024 total=20480000 skew<=2000 pin=0,1
+  cpu0 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  cpu1 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  r0=0 r1=0 : 20024148
+  r0=0 r1=1 : 8064
+  r0=1 r1=1 : 447788
+  r0=1 r1=0 : 0   <-- FORBIDDEN under TSO
+  cpu placement per round: diff=20000 same=0 unknown=0

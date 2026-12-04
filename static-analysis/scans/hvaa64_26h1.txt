@@ -1,0 +1,11 @@
+# hvaa64.exe
+# machine=0xaa64 timestamp=0x1ceeaad3 SizeOfImage=0x40c000 base=0x140000000 pdata_funcs=3674
+# 8 hits, 1 distinct registers
+register                   W     R  funcs  impdef
+s3_0_c1_c0_1               4     4      8  ACTLR_EL1
+
+# writes (MSR) to IMP-DEF registers
+  0x14022f934  .text    msr ACTLR_EL1, x8   func@0x14022f848
+  0x140299160  .text    msr ACTLR_EL1, x11   func@0x1402988d0
+  0x1402dce40  .text    msr ACTLR_EL1, x19   func@0x1402dccf0
+  0x1402f3f34  .text    msr ACTLR_EL1, x11   func@0x1402f3e18

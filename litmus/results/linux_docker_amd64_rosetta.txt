@@ -1,0 +1,29 @@
+Unable to find image 'alpine:3.20' locally
+3.20: Pulling from library/alpine
+25f1d6b1951a: Pulling fs layer
+25f1d6b1951a: Download complete
+25f1d6b1951a: Pull complete
+d4050d56ebf2: Download complete
+3a030ca3f633: Download complete
+Digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+Status: Downloaded newer image for alpine:3.20
+uname -m: x86_64
+mp_relaxed: dmb in windows = 0
+mp_acqrel: dmb in windows = 0
+MP  arch=x86_64 order=relaxed memmodel=default rounds=20000 slots=1024 total=20480000 skew<=2000 pin=0,1
+  cpu0 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  cpu1 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  r0=0 r1=0 : 20343274
+  r0=0 r1=1 : 6464
+  r0=1 r1=1 : 130262
+  r0=1 r1=0 : 0   <-- FORBIDDEN under TSO
+  cpu placement per round: diff=20000 same=0 unknown=0
+
+MP  arch=x86_64 order=acq_rel memmodel=default rounds=20000 slots=1024 total=20480000 skew<=2000 pin=0,1
+  cpu0 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  cpu1 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  r0=0 r1=0 : 20333129
+  r0=0 r1=1 : 6572
+  r0=1 r1=1 : 140299
+  r0=1 r1=0 : 0   <-- FORBIDDEN under TSO
+  cpu placement per round: diff=20000 same=0 unknown=0

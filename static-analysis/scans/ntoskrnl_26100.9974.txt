@@ -1,0 +1,8 @@
+# ntoskrnl_26100.9974.exe
+# machine=0xaa64 timestamp=0xcf576790 SizeOfImage=0x124a000 base=0x140000000 pdata_funcs=30436
+# 3 hits, 1 distinct registers
+register                   W     R  funcs  impdef
+s3_0_c1_c0_1               1     2      3  ACTLR_EL1
+
+# writes (MSR) to IMP-DEF registers
+  0x14050dfb8  .text    msr ACTLR_EL1, x8   func@0x14050ded8

@@ -1,0 +1,16 @@
+# build outputs
+litmus/mp_*
+!litmus/mp.cpp
+litmus/asm/
+bench/ordering_cost
+windows/bin/
+windows/results_*.txt
+closing-the-question/actlr_probe/*.ko
+closing-the-question/actlr_probe/*.o
+closing-the-question/actlr_probe/*.mod*
+closing-the-question/actlr_probe/.*.cmd
+closing-the-question/actlr_probe/Module.symvers
+closing-the-question/actlr_probe/modules.order
+closing-the-question/sweep_*.log
+*.exe
+.DS_Store

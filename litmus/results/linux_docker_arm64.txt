@@ -1,0 +1,25 @@
+nproc=11
+mp_relaxed: dmb in windows = 0
+mp_acqrel: dmb in windows = 0
+MP  arch=arm64 order=relaxed memmodel=default rounds=20000 slots=1024 total=20480000 skew<=2000 pin=0,1
+  cpu0 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  cpu1 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  r0=0 r1=0 : 20231250
+  r0=0 r1=1 : 9818
+  r0=1 r1=1 : 238932
+  r0=1 r1=0 : 0   <-- FORBIDDEN under TSO
+  cpu placement per round: diff=20000 same=0 unknown=0
+
+MP  arch=arm64 order=acq_rel memmodel=default rounds=20000 slots=1024 total=20480000 skew<=2000 pin=0,1
+  cpu0 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  cpu1 MIDR_EL1=0x610f0000 implementer=0x61 part=0x000 var=0 rev=0
+  r0=0 r1=0 : 20112425
+  r0=0 r1=1 : 9284
+  r0=1 r1=1 : 358291
+  r0=1 r1=0 : 0   <-- FORBIDDEN under TSO
+  cpu placement per round: diff=20000 same=0 unknown=0
+
+error: prctl(PR_SET_MEM_MODEL, TSO) failed: Invalid argument (kernel lacks support)
+tso exit=3
+error: CPUS must be W,R with W != R
+same-cpu exit=2

@@ -1,0 +1,48 @@
+MP  arch=arm64 order=relaxed rounds=20000 slots=1024 total=20480000 skew<=2000
+  r0=0 r1=0 : 17951242
+  r0=0 r1=1 : 11187
+  r0=1 r1=1 : 2512603
+  r0=1 r1=0 : 4968   <-- FORBIDDEN under TSO  ** OBSERVED **
+  cpu placement per round: diff=20000 same=0 unknown=0
+MP  arch=x86_64 order=relaxed rounds=20000 slots=1024 total=20480000 skew<=2000
+  r0=0 r1=0 : 20302512
+  r0=0 r1=1 : 8746
+  r0=1 r1=1 : 168742
+  r0=1 r1=0 : 0   <-- FORBIDDEN under TSO
+  cpu placement per round: diff=20000 same=0 unknown=0
+MP  arch=arm64 order=acq_rel rounds=20000 slots=1024 total=20480000 skew<=2000
+  r0=0 r1=0 : 20299681
+  r0=0 r1=1 : 7393
+  r0=1 r1=1 : 172926
+  r0=1 r1=0 : 0   <-- FORBIDDEN under TSO
+  cpu placement per round: diff=20000 same=0 unknown=0
+MP  arch=x86_64 order=acq_rel rounds=20000 slots=1024 total=20480000 skew<=2000
+  r0=0 r1=0 : 20309793
+  r0=0 r1=1 : 8717
+  r0=1 r1=1 : 161490
+  r0=1 r1=0 : 0   <-- FORBIDDEN under TSO
+  cpu placement per round: diff=20000 same=0 unknown=0
+MP  arch=arm64 order=relaxed rounds=20000 slots=1024 total=20480000 skew<=8000
+  r0=0 r1=0 : 13255107
+  r0=0 r1=1 : 4819
+  r0=1 r1=1 : 7217899
+  r0=1 r1=0 : 2175   <-- FORBIDDEN under TSO  ** OBSERVED **
+  cpu placement per round: diff=20000 same=0 unknown=0
+MP  arch=x86_64 order=relaxed rounds=20000 slots=1024 total=20480000 skew<=8000
+  r0=0 r1=0 : 18454736
+  r0=0 r1=1 : 10373
+  r0=1 r1=1 : 2014891
+  r0=1 r1=0 : 0   <-- FORBIDDEN under TSO
+  cpu placement per round: diff=20000 same=0 unknown=0
+MP  arch=arm64 order=acq_rel rounds=20000 slots=1024 total=20480000 skew<=8000
+  r0=0 r1=0 : 18059837
+  r0=0 r1=1 : 8835
+  r0=1 r1=1 : 2411328
+  r0=1 r1=0 : 0   <-- FORBIDDEN under TSO
+  cpu placement per round: diff=20000 same=0 unknown=0
+MP  arch=x86_64 order=acq_rel rounds=20000 slots=1024 total=20480000 skew<=8000
+  r0=0 r1=0 : 18462009
+  r0=0 r1=1 : 10330
+  r0=1 r1=1 : 2007661
+  r0=1 r1=0 : 0   <-- FORBIDDEN under TSO
+  cpu placement per round: diff=20000 same=0 unknown=0
